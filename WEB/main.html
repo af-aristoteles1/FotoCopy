@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Print & Copy Service</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo container">Print&Copy<span style="color:var(--accent);font-weight:700;margin-left:8px">Studio</span></div>
+    <nav class="container">
+      <a href="#home">Home</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#harga">Harga</a>
+      <a href="#galeri">Contoh Hasil</a>
+      <a href="#order">Order</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <h1>Print, Scan, Copy & Cetak Foto — Cepat & Terpercaya</h1>
+        <p>Kami melayani cetak dokumen, fotokopi, scan, dan cetak foto berkualitas. Terima file lewat WhatsApp atau upload di sini.</p>
+        <a class="btn" href="#order">Order Sekarang</a>
+      </div>
+      <div class="form-wrap quick-order">
+        <h3 style="margin:0 0 8px; color:black; text-align: center;">Order Cepat</h3>
+        <p class="small">Isi form singkat lalu kirim via WhatsApp (kami akan konfirmasi).</p>
+        <form id="quickOrder" onsubmit="handleQuickOrder(event)">
+          <label>Nama</label>
+          <input type="text" id="qo-name" placeholder="Nama Anda" required>
+          <label>No. HP</label>
+          <input type="tel" id="qo-phone" placeholder="0812xxxxxxxx" required>
+          <label>Jenis Layanan</label>
+          <select id="qo-service">
+            <option>Print - Hitam Putih</option>
+            <option>Print - Warna</option>
+            <option>Fotocopy</option>
+            <option>Scan</option>
+            <option>Cetak Foto</option>
+          </select>
+          <div class="row" style="margin-top:10px">
+            <div class="col">
+              <label>Jumlah</label>
+              <input type="text" id="qo-qty" placeholder="Contoh: 20" required>
+            </div>
+          </div>
+          <label>File (opsional)</label>
+          <input type="file" id="qo-file" accept="image/*,application/pdf">
+          <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
+            <button class="btn" type="submit">Kirim via WhatsApp</button>
+            <button type="button" class="btn" style="background:transparent;border:1px solid white;color:white" onclick="downloadOrder()">Unduh Pesanan</button>
+          </div>
+          <p id="qo-note" class="small" style="margin-top:8px">Kami akan mengarahkan Anda ke WhatsApp untuk menyelesaikan order.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section" id="layanan">
+      <h2 class="title">Layanan Kami</h2>
+      <div class="services">
+        <div class="card">
+          <h3>Print</h3>
+          <p class="muted">Cetak dokumen hitam-putih & warna. Hasil rapi, kertas berkualitas. (Hanya tersedia kertas A4)</p>
+        </div>
+        <div class="card">
+          <h3>Scan</h3>
+          <p class="muted">Scan dokumen ke PDF/JPG, kirim lewat email atau WhatsApp.</p>
+        </div>
+        <div class="card">
+          <h3>Copy</h3>
+          <p class="muted">Fotokopi cepat, hemat, dan rapi untuk tugas dan arsip.</p>
+        </div>
+        <div class="card">
+          <h3>Cetak Foto</h3>
+          <p class="muted">Cetak foto 3x4, 4R, dan ukuran lainnya dengan kertas glossy/matte.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="harga">
+      <h2 class="title">Daftar Harga (Contoh)</h2>
+      <div class="prices">
+        <div class="price">
+          <h4>Hitam-Putih</h4>
+          <p class="muted">Rp300 - Rp500 / halaman</p>
+        </div>
+        <div class="price">
+          <h4>Warna</h4>
+          <p class="muted">Rp1.000 - Rp2.000 / halaman</p>
+        </div>
+        <div class="price">
+          <h4>Cetak Foto 4R</h4>
+          <p class="muted">Rp4.000 - Rp7.000 / lembar</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="galeri">
+      <h2 class="title">Contoh Hasil</h2>
+      <div class="gallery" id="gallery">
+        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="sample2" data-large>
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="sample3" data-large>
+        <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="sample4" data-large>
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="sample1" data-large>
+        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="sample2" data-large>
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="sample3" data-large>
+        <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="sample4" data-large>
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="sample1" data-large>
+      </div>
+      <div id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);align-items:center;justify-content:center;padding:24px;z-index:60">
+        <img id="lb-img" style="max-width:90%;max-height:80%;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.6)">
+      </div>
+    </section>
+
+    <section class="section" id="order">
+      <h2 class="title">Form Order Lengkap</h2>
+      <div class="form-wrap">
+        <form id="orderForm" onsubmit="handleOrderSubmit(event)">
+          <div class="row">
+            <div class="col">
+              <label>Nama</label>
+              <input type="text" id="name" required>
+            </div>
+            <div class="col">
+              <label>No. HP</label>
+              <input type="tel" id="phone" placeholder="08123456789" required>
+            </div>
+          </div>
+          <label>Jenis Layanan</label>
+          <select id="service">
+            <option>Print - Hitam Putih</option>
+            <option>Print - Warna</option>
+            <option>Fotocopy</option>
+            <option>Scan</option>
+            <option>Cetak Foto</option>
+          </select>
+          <div class="row">
+            <div class="col">
+              <label>Jumlah</label>
+              <input type="text" id="qty" placeholder="Jumlah Rangkap" required>
+            </div>
+            <div class="col">
+              <label>Ukuran / Keterangan</label>
+              <input type="text" id="note" placeholder="Contoh: A4, jilid, kertas glossy">
+            </div>
+          </div>
+          <label>File (opsional)</label>
+          <input type="file" id="file" accept="image/*,application/pdf">
+          <div id="filePreview" style="margin-top:10px"></div>
+          <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+            <button class="btn" type="submit">Kirim ke WhatsApp</button>
+            <button type="button" class="btn" style="background:transparent;border:1px solid var(--navy);color:var(--navy)" onclick="saveDraft()">Simpan Draft</button>
+            <div id="orderMsg" style="margin-left:8px"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="kontak">
+      <h2 class="title">Kontak & Lokasi</h2>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:18px">
+        <div>
+          <p class="muted">Hubungi kami untuk order dan pertanyaan.</p>
+          <p><strong>WhatsApp:</strong> <a id="wa-link" href="https://wa.me/6282335756519" target="_blank">+62 823-3575-6519</a></p>
+          <p><strong>Alamat:</strong> Jalan No.1, Kota Ambon</p>
+          <p><strong>Jam Operasional:</strong> Senin - Minggu, 08:00 - 21:00</p>
+        </div>
+        <div>
+          <!-- Google Maps embed (ganti query dengan alamat Anda) -->
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3291.9704371133043!2d128.19141299999998!3d-3.707171699999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2d6ce90d608827a5%3A0xda7dc059b6a14bc6!2sBATU%20GAJAH%20KOMPLEKS%20GAZA%20JR!5e1!3m2!1sid!2sid!4v1768006333025!5m2!1sid!2sid" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+      <div>© 2026 Print & Copy Service — Semua Hak Dilindungi</div>
+      <div class="small">Designed with ♥</div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const t=document.querySelector(this.getAttribute('href'));
+        if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+      })
+    })
+
+    // Lightbox gallery
+    const gallery = document.getElementById('gallery');
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    gallery?.addEventListener('click', (e)=>{
+      const img = e.target.closest('img');
+      if(!img) return;
+      lbImg.src = img.src.replace('q=80','q=100');
+      lightbox.style.display='flex';
+    })
+    lightbox?.addEventListener('click', ()=> lightbox.style.display='none');
+
+    // Quick order: build WhatsApp URL and open
+    function handleQuickOrder(e){
+      e.preventDefault();
+      const name = document.getElementById('qo-name').value.trim();
+      const phone = document.getElementById('qo-phone').value.trim();
+      const service = document.getElementById('qo-service').value;
+      const qty = document.getElementById('qo-qty').value.trim();
+      const file = document.getElementById('qo-file').files[0];
+      if(!name||!phone||!qty){ alert('Mohon isi semua field yang wajib'); return; }
+      let msg = `Halo, saya ${name}%0ANo. HP: ${phone}%0ALayanan: ${service}%0AJumlah: ${qty}%0A`;
+      if(file) msg += 'Saya memiliki file yang ingin dikirim. Mohon konfirmasi bagaimana mengirimnya.%0A';
+      msg += 'Terima kasih.';
+      const waUrl = `https://wa.me/6282335756519?text=${encodeURIComponent(decodeURIComponent(msg))}`;
+      window.open(waUrl,'_blank');
+    }
+
+    // Download simple order file for manual attachment
+    function downloadOrder(){
+      const name = document.getElementById('qo-name').value.trim();
+      const service = document.getElementById('qo-service').value;
+      const qty = document.getElementById('qo-qty').value.trim();
+      const phone = document.getElementById('qo-phone').value.trim();
+      const obj = {name,service,qty,phone,created:new Date().toISOString()};
+      const blob = new Blob([JSON.stringify(obj, null, 2)],{type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download = 'order.json'; document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // Full order form
+    const fileInput = document.getElementById('file');
+    const filePreview = document.getElementById('filePreview');
+    fileInput?.addEventListener('change', ()=>{
+      filePreview.innerHTML='';
+      const f = fileInput.files[0];
+      if(!f) return;
+      const p = document.createElement('div');
+      p.className='small';
+      p.textContent = `File dipilih: ${f.name} (${Math.round(f.size/1024)} KB)`;
+      filePreview.appendChild(p);
+      if(f.type.startsWith('image/')){
+        const img = document.createElement('img'); img.style.maxWidth='160px'; img.style.borderRadius='8px'; img.style.marginTop='8px';
+        img.src = URL.createObjectURL(f);
+        filePreview.appendChild(img);
+      }
+    })
+
+    function handleOrderSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const service = document.getElementById('service').value;
+      const qty = document.getElementById('qty').value.trim();
+      const note = document.getElementById('note').value.trim();
+      const f = document.getElementById('file').files[0];
+      if(!name||!qty){ alert('Mohon isi semua field yang wajib'); return; }
+      let body = `Halo, saya ${name}%0ALayanan: ${service}%0AJumlah: ${qty}%0AKeterangan: ${note}%0A`;
+      if(f) body += 'Saya memiliki file, akan saya kirim setelah chat ini.%0A';
+      body += '%0ATerima kasih.';
+      const waUrl = `https://wa.me/6282335756519?text=${encodeURIComponent(decodeURIComponent(body))}`;
+      // open whatsapp chat
+      window.open(waUrl,'_blank');
+      // store draft in localStorage
+      localStorage.setItem('lastOrder', JSON.stringify({name,service,qty,note,created:new Date().toISOString()}));
+      document.getElementById('orderMsg').innerHTML = '<span class="success">Order disiapkan — diarahkan ke WhatsApp</span>';
+    }
+
+    // Save draft button
+    function saveDraft(){
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+      const qty = document.getElementById('qty').value.trim();
+      const note = document.getElementById('note').value.trim();
+      localStorage.setItem('orderDraft', JSON.stringify({name,phone,service,qty,note,updated:new Date().toISOString()}));
+      alert('Draft disimpan di browser Anda. Klik Simpan Draft lagi untuk memperbarui.');
+    }
+
+    // load draft on page load
+    window.addEventListener('load', ()=>{
+      const d = localStorage.getItem('orderDraft');
+      if(d){
+        try{
+          const o = JSON.parse(d);
+          if(o.name) document.getElementById('name').value=o.name;
+          if(o.phone) document.getElementById('phone').value=o.phone;
+          if(o.qty) document.getElementById('qty').value=o.qty;
+          if(o.note) document.getElementById('note').value=o.note;
+        }catch(e){}
+      }
+    })
+
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-analytics.js";
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+
+    // Your web app's Firebase configuration
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    const firebaseConfig = {
+      apiKey: "AIzaSyAUt6do-w1VA2STjK4OHGBN6zQPTGEUO1U",
+      authDomain: "fotocopy-e8db4.firebaseapp.com",
+      projectId: "fotocopy-e8db4",
+      storageBucket: "fotocopy-e8db4.firebasestorage.app",
+      messagingSenderId: "529612657241",
+      appId: "1:529612657241:web:d8c42fce368768b5f29748",
+      measurementId: "G-R87GXXF4VG"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+
+  </script>
+</body>
+</html>
